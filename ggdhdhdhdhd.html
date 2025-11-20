@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف الأداء الوظيفي - أ. كوبيكات علوم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Canva-inspired color palette: Blue, Purple, Gold/Yellow */
+        :root {
+            --primary-color: #5B37B7; /* Deep Purple */
+            --secondary-color: #00C4CC; /* Aqua/Cyan */
+            --accent-color: #FFEB3B; /* Bright Yellow for contrast */
+            --bg-dark: #12121F; /* Very Dark Blue/Purple Background */
+            --bg-light: #1E1E3F; /* Slightly Lighter Dark Background */
+            --text-light: #f0f0f0;
+            --text-dark: #d0d0d0;
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            --hover-shadow: 0 15px 40px rgba(91, 55, 183, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px; /* Base font size for rem units */
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(30, 30, 63, 0.5);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .top-banner a {
+            color: white;
+            text-decoration: underline;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .top-banner a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-light);
+            border-bottom: 3px solid var(--accent-color);
+            position: sticky;
+            top: 44px; /* Adjust based on banner height */
+            z-index: 99;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: clamp(1.1rem, 3vw, 1.375rem);
+            font-weight: 700;
+            color: white;
+            text-align: center;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--bg-light);
+            border-top: 1px solid #3a3a4e;
+            position: sticky;
+            top: 108px; /* Adjust based on header and banner height */
+            z-index: 98;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.125rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        nav a:hover {
+            color: var(--bg-dark);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--secondary-color) 50%, var(--primary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 235, 59, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.875rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 235, 59, 0.3);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 1.25rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        section h2 {
+            font-size: clamp(2rem, 5vw, 2.625rem);
+            font-weight: 700;
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 3.75rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* Index Styling */
+        #index {
+            background-color: var(--bg-light);
+        }
+
+        .chapter {
+            margin-bottom: 3.75rem;
+        }
+
+        .chapter h3 {
+            font-size: clamp(1.5rem, 4vw, 1.75rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.625rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .index-card {
+            background-color: var(--bg-dark);
+            border: 2px solid var(--secondary-color);
+            padding: 1.875rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            text-decoration: none; /* Ensure link styling is removed */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        .index-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transition: height 0.3s ease;
+            z-index: -1;
+        }
+
+        .index-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--accent-color);
+        }
+
+        .index-card:hover::before {
+            height: 100%;
+        }
+
+        .index-card h4 {
+            font-size: clamp(1.1rem, 3vw, 1.375rem);
+            color: var(--accent-color);
+            margin-bottom: 0;
+            transition: color 0.3s ease;
+        }
+
+        .index-card:hover h4 {
+            color: white;
+        }
+
+        .performance-item-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--secondary-color);
+            padding: 1.25rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            text-decoration: none; /* Ensure link styling is removed */
+        }
+        
+        .performance-item-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .performance-item-card h4 {
+            font-size: clamp(1rem, 2.5vw, 1.125rem);
+            color: var(--accent-color);
+        }
+
+        /* Chapter Title Slides */
+        .chapter-title-slide {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .chapter-title-slide h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .chapter-title-slide h2::after {
+            display: none;
+        }
+
+        .chapter-title-slide p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        /* Detail Slide Styling */
+        .detail-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: right;
+            background-color: var(--bg-dark);
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .detail-slide h2 {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.625rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .content-box {
+            background-color: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .content-box h3 {
+            color: var(--accent-color);
+            font-size: clamp(1.25rem, 4vw, 1.5rem);
+            margin-top: 1.25rem;
+            margin-bottom: 0.625rem;
+            border-right: 4px solid var(--accent-color);
+            padding-right: 10px;
+        }
+
+        .content-box ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+
+        .content-box ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .content-box ul li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: -1em;
+            position: absolute;
+            right: 0;
+        }
+
+        .content-box p {
+            margin-bottom: 1rem;
+        }
+
+        .evidence-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .evidence-item {
+            background-color: var(--bg-dark);
+            border: 1px dashed var(--text-dark);
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 0.875rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .evidence-item:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            color: var(--accent-color);
+        }
+
+        .evidence-item i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Evidence Management Panel */
+        .evidence-management {
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .evidence-management h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .evidence-upload-area {
+            border: 2px dashed var(--secondary-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .evidence-upload-area:hover {
+            border-color: var(--accent-color);
+            background-color: rgba(255, 235, 59, 0.05);
+        }
+
+        .evidence-upload-area i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .evidence-upload-area p {
+            margin-bottom: 1rem;
+        }
+
+        .evidence-upload-area button {
+            background-color: var(--secondary-color);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .evidence-upload-area button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .evidence-url-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid var(--secondary-color);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .evidence-url-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .evidence-url-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .evidence-url-form {
+            margin-bottom: 1.5rem;
+        }
+
+        .evidence-url-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .evidence-url-form button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .evidence-preview {
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .evidence-preview-item {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .evidence-preview-item img,
+        .evidence-preview-item video {
+            max-width: 100%;
+            max-height: 120px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .evidence-preview-item .file-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .evidence-preview-item .file-name {
+            font-size: 0.8rem;
+            word-break: break-word;
+        }
+
+        .evidence-preview-item .remove-btn {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background-color: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .evidence-preview-item:hover .remove-btn {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-light);
+            border-top: 4px solid var(--accent-color);
+            padding: 2.5rem 1.25rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9375rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.25rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(91, 55, 183, 0.5);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-title {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        /* =================================== */
+        /* ===== RESPONSIVE DESIGN STYLES ==== */
+        /* =================================== */
+
+        /* Mobile screens (up to 768px) */
+        @media (max-width: 768px) {
+            body {
+                line-height: 1.7;
+            }
+            
+            /* Unstick header and nav on mobile for better layout and more screen space */
+            header, nav, .top-banner {
+                position: static;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.75rem 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 1rem;
+            }
+            nav a {
+                display: block;
+                text-align: center;
+                padding: 0.75rem;
+                background-color: rgba(0, 0, 0, 0.2);
+            }
+            nav a:hover {
+                background-color: var(--primary-color);
+                color: white;
+            }
+            nav a::before {
+                display: none; /* Disable slide animation on mobile nav buttons */
+            }
+
+            section {
+                padding: 4rem 1rem;
+                min-height: auto; /* Allow sections to have natural height */
+            }
+
+            section h2 {
+                margin-bottom: 2.5rem;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .content-box {
+                padding: 1.5rem;
+            }
+
+            .scroll-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .evidence-management {
+                padding: 1.5rem;
+            }
+
+            .evidence-upload-area {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Very small mobile screens (up to 480px) */
+        @media (max-width: 480px) {
+            .index-grid {
+                grid-template-columns: 1fr; /* Stack index cards on very small screens */
+            }
+
+            .evidence-list {
+                grid-template-columns: 1fr; /* Stack evidence items */
+            }
+
+            .evidence-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="top-banner">
+        مرحبا بكم — للتواصل عبر واتساب <a href="#">اضغط هنا</a>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">ملف الأداء الوظيفي | <span>أ. كوبيكات علوم</span></div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">الصفحة الرئيسية</a></li>
+            <li><a href="#index">الفهرس</a></li>
+            <li><a href="#chapter1">الفصل الأول</a></li>
+            <li><a href="#chapter2">الفصل الثاني</a></li>
+        </ul>
+    </nav>
+
+    <!-- الشريحة الأولى: العنوان الرئيسي -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>ملف الأداء الوظيفي</h1>
+            <h2>أ. كوبيكات علوم</h2>
+            <a href="#index" class="btn btn-primary">تصفح الفهرس</a>
+        </div>
+    </section>
+
+    <!-- الشريحة الثانية: الفهرس -->
+    <section id="index">
+        <h2>الفهرس</h2>
+        
+        <div class="chapter">
+            <h3>الفصل الأول: التعريف العام</h3>
+            <div class="index-grid">
+                <a href="#vision-slide" class="index-card">
+                    <h4>1. الرؤية</h4>
+                </a>
+                <a href="#mission-slide" class="index-card">
+                    <h4>2. الرسالة</h4>
+                </a>
+                <a href="#intro-slide" class="index-card">
+                    <h4>3. المقدمة</h4>
+                </a>
+                <a href="#bio-slide" class="index-card">
+                    <h4>4. البيانات الأساسية</h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <h3>الفصل الثاني: بنود الأداء الوظيفي</h3>
+            <div class="index-grid">
+                <a href="#item1" class="performance-item-card"><h4>1. أداء الواجبات الوظيفية</h4></a>
+                <a href="#item2" class="performance-item-card"><h4>2. التفاعل مع المجتمع المهني</h4></a>
+                <a href="#item3" class="performance-item-card"><h4>3. التفاعل مع أولياء الأمور</h4></a>
+                <a href="#item4" class="performance-item-card"><h4>4. التنويع في استراتيجيات التدريس</h4></a>
+                <a href="#item5" class="performance-item-card"><h4>5. تحسين نتائج المتعلمين</h4></a>
+                <a href="#item6" class="performance-item-card"><h4>6. إعداد وتنفيذ خطة التعلم</h4></a>
+                <a href="#item7" class="performance-item-card"><h4>7. توظيف تقنيات ووسائل التعلم</h4></a>
+                <a href="#item8" class="performance-item-card"><h4>8. تهيئة بيئة تعليمية</h4></a>
+                <a href="#item9" class="performance-item-card"><h4>9. الإدارة الصفية</h4></a>
+                <a href="#item10" class="performance-item-card"><h4>10. تحليل نتائج المتعلمين</h4></a>
+                <a href="#item11" class="performance-item-card"><h4>11. تنوع أساليب التقويم</h4></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريحة الفصل الأول -->
+    <section id="chapter1" class="chapter-title-slide">
+        <h2>الفصل الأول</h2>
+        <p>التعريف العام</p>
+    </section>
+
+    <!-- الفصل الأول: شرائح التعريف العام -->
+    <section id="vision-slide" class="detail-slide">
+        <h2>1. الرؤية</h2>
+        <div class="content-box">
+            <p><strong>(هنا يتم وضع رؤيتك المهنية المستقبلية)</strong></p>
+            <p>مثال: أن أكون معلماً رائداً ومؤثراً، يساهم في بناء جيل قادر على التفكير النقدي والإبداع، ومواكبة متطلبات العصر الرقمي، تحقيقاً لرؤية المملكة 2030 في قطاع التعليم.</p>
+            
+            <!-- إدارة الشواهد -->
+            <div class="evidence-management">
+                <h3>إدارة الشواهد والأدلة</h3>
+                
+                <div class="evidence-upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب وأفلت الملفات هنا أو انقر للتحميل</p>
+                    <p class="small">(الصور، الفيديو، PDF، Word)</p>
+                    <button>اختيار الملفات</button>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                </div>
+                
+                <div class="evidence-url-form">
+                    <label class="evidence-url-label">أو أدخل رابط Google Drive مباشرة:</label>
+                    <input type="text" class="evidence-url-input" placeholder="https://drive.google.com/file/d/...">
+                    <button type="button" class="add-url-btn">إضافة الرابط</button>
+                </div>
+                
+                <div class="evidence-preview" id="evidencePreview">
+                    <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+                </div>
+            </div>
+            
+            <!-- عرض الشواهد -->
+            <h3>الشواهد والأدلة</h3>
+            <div class="evidence-list" id="evidenceList">
+                <!-- سيتم إضافة الشواهد هنا ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <section id="mission-slide" class="detail-slide">
+        <h2>2. الرسالة</h2>
+        <div class="content-box">
+            <p><strong>(هنا يتم وضع رسالتك المهنية)</strong></p>
+            <p>مثال: توفير بيئة تعليمية محفزة وشاملة، وتطبيق أحدث الاستراتيجيات التعليمية، وتوظيف التقنية بفعالية لتمكين الطلاب من تحقيق أقصى إمكاناتهم الأكاديمية والشخصية.</p>
+            
+            <!-- إدارة الشواهد -->
+            <div class="evidence-management">
+                <h3>إدارة الشواهد والأدلة</h3>
+                
+                <div class="evidence-upload-area" id="uploadArea2">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب وأفلت الملفات هنا أو انقر للتحميل</p>
+                    <p class="small">(الصور، الفيديو، PDF، Word)</p>
+                    <button>اختيار الملفات</button>
+                    <input type="file" id="fileInput2" multiple style="display: none;">
+                </div>
+                
+                <div class="evidence-url-form">
+                    <label class="evidence-url-label">أو أدخل رابط Google Drive مباشرة:</label>
+                    <input type="text" class="evidence-url-input" placeholder="https://drive.google.com/file/d/...">
+                    <button type="button" class="add-url-btn">إضافة الرابط</button>
+                </div>
+                
+                <div class="evidence-preview" id="evidencePreview2">
+                    <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+                </div>
+            </div>
+            
+            <!-- عرض الشواهد -->
+            <h3>الشواهد والأدلة</h3>
+            <div class="evidence-list" id="evidenceList2">
+                <!-- سيتم إضافة الشواهد هنا ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <section id="intro-slide" class="detail-slide">
+        <h2>3. المقدمة</h2>
+        <div class="content-box">
+            <p><strong>(هنا يتم وضع مقدمة الملف)</strong></p>
+            <p>مثال: يمثل هذا الملف توثيقاً شاملاً لأدائي الوظيفي خلال العام الدراسي، ويعكس التزامي بالمعايير المهنية الوطنية للمعلمين. وقد تم إعداده ليكون دليلاً على الإنجازات والممارسات الفعالة في مختلف جوانب العملية التعليمية والتربوية.</p>
+        </div>
+    </section>
+
+    <section id="bio-slide" class="detail-slide">
+        <h2>4. البيانات الأساسية (السيرة الذاتية)</h2>
+        <div class="content-box">
+            <p><strong>(هنا يتم وضع السيرة الذاتية)</strong></p>
+            <ul>
+                <li>الاسم: أ. كوبيكات علوم</li>
+                <li>المؤهل العلمي: بكالوريوس في [التخصص]</li>
+                <li>سنوات الخبرة: [عدد السنوات]</li>
+                <li>الدورات التدريبية: [أهم الدورات]</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- شريحة الفصل الثاني -->
+    <section id="chapter2" class="chapter-title-slide">
+        <h2>الفصل الثاني</h2>
+        <p>بنود الأداء الوظيفي</p>
+    </section>
+
+    <!-- الفصل الثاني: شرائح بنود الأداء الوظيفي (11 شريحة مفصلة) -->
+
+    <section id="item1" class="detail-slide">
+        <h2>1. أداء الواجبات الوظيفية</h2>
+        <div class="content-box">
+            <h3>وصف البند</h3>
+            <p>الالتزام التام بالمهام والمسؤوليات الموكلة للمعلم وفق الأنظمة واللوائح المعتمدة في وزارة التعليم، بما يضمن سير العملية التعليمية بكفاءة وفعالية.</p>
+            <h3>عناصر التحقق الرئيسية</h3>
+            <ul>
+                <li>التقيد بالدوام الرسمي والحضور والانصراف.</li>
+                <li>تأدية الحصص الدراسية وفق الجدول المعتمد.</li>
+                <li>المشاركة الفاعلة في الأنشطة المدرسية واللجان.</li>
+                <li>الالتزام بتنفيذ التكاليف الإدارية والتعليمية.</li>
+            </ul>
+            
+            <!-- إدارة الشواهد -->
+            <div class="evidence-management">
+                <h3>إدارة الشواهد والأدلة</h3>
+                
+                <div class="evidence-upload-area" id="uploadArea3">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب وأفلت الملفات هنا أو انقر للتحميل</p>
+                    <p class="small">(الصور، الفيديو، PDF، Word)</p>
+                    <button>اختيار الملفات</button>
+                    <input type="file" id="fileInput3" multiple style="display: none;">
+                </div>
+                
+                <div class="evidence-url-form">
+                    <label class="evidence-url-label">أو أدخل رابط Google Drive مباشرة:</label>
+                    <input type="text" class="evidence-url-input" placeholder="https://drive.google.com/file/d/...">
+                    <button type="button" class="add-url-btn">إضافة الرابط</button>
+                </div>
+                
+                <div class="evidence-preview" id="evidencePreview3">
+                    <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+                </div>
+            </div>
+            
+            <h3>الشواهد والأدلة المقترحة</h3>
+            <div class="evidence-list" id="evidenceList3">
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-file-pdf"></i>
+                    سجل الحضور والانصراف
+                </a>
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-image"></i>
+                    صورة من الجدول المدرسي
+                </a>
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-file-word"></i>
+                    محاضر اجتماعات اللجان
+                </a>
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-chart-line"></i>
+                    تقارير إنجاز المهام
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="item2" class="detail-slide">
+        <h2>2. التفاعل مع المجتمع المهني</h2>
+        <div class="content-box">
+            <h3>وصف البند</h3>
+            <p>المساهمة الفعالة في مجتمعات التعلم المهنية وتبادل الخبرات والمعارف مع الزملاء، بهدف التطوير المستمر للممارسات التعليمية والارتقاء بمستوى الأداء المدرسي.</p>
+            <h3>عناصر التحقق الرئيسية</h3>
+            <ul>
+                <li>المشاركة في مجتمعات التعلم المهنية (PLC).</li>
+                <li>تبادل الزيارات الصفية مع الزملاء.</li>
+                <li>تقديم ورش عمل أو دروس تطبيقية للزملاء.</li>
+                <li>المشاركة في المؤتمرات والندوات التربوية.</li>
+            </ul>
+            
+            <!-- إدارة الشواهد -->
+            <div class="evidence-management">
+                <h3>إدارة الشواهد والأدلة</h3>
+                
+                <div class="evidence-upload-area" id="uploadArea4">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب وأفلت الملفات هنا أو انقر للتحميل</p>
+                    <p class="small">(الصور، الفيديو، PDF، Word)</p>
+                    <button>اختيار الملفات</button>
+                    <input type="file" id="fileInput4" multiple style="display: none;">
+                </div>
+                
+                <div class="evidence-url-form">
+                    <label class="evidence-url-label">أو أدخل رابط Google Drive مباشرة:</label>
+                    <input type="text" class="evidence-url-input" placeholder="https://drive.google.com/file/d/...">
+                    <button type="button" class="add-url-btn">إضافة الرابط</button>
+                </div>
+                
+                <div class="evidence-preview" id="evidencePreview4">
+                    <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+                </div>
+            </div>
+            
+            <h3>الشواهد والأدلة المقترحة</h3>
+            <div class="evidence-list" id="evidenceList4">
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-users"></i>
+                    صور من مجتمعات التعلم
+                </a>
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-file-alt"></i>
+                    تقارير الزيارات الصفية
+                </a>
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    مواد ورش العمل
+                </a>
+                <a href="#" class="evidence-item" target="_blank">
+                    <i class="fas fa-certificate"></i>
+                    شهادات المشاركة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Previewing Evidence -->
+    <div class="modal" id="evidenceModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title">معاينة الشاهد</h3>
+            <div id="modalBody">
+                <!-- سيتم إضافة المحتوى هنا ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2023 - ملف الأداء الوظيفي لأ. كوبيكات علوم</p>
+        <p>تم التطوير باستخدام أحدث تقنيات الويب</p>
+    </footer>
+
+    <script>
+        // متغيرات عامة
+        let currentEvidenceSection = null;
+        let evidenceData = {};
+
+        // تهيئة النظام عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initProgressBar();
+            initScrollToTop();
+            initEvidenceManagement();
+            loadEvidenceData();
+        });
+
+        // شريط التقدم
+        function initProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            window.addEventListener('scroll', () => {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+        }
+
+        // زر العودة للأعلى
+        function initScrollToTop() {
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // تهيئة نظام إدارة الشواهد
+        function initEvidenceManagement() {
+            // إضافة مستمعي الأحداث لمناطق الرفع
+            const uploadAreas = document.querySelectorAll('.evidence-upload-area');
+            uploadAreas.forEach(area => {
+                const fileInput = area.querySelector('input[type="file"]');
+                const button = area.querySelector('button');
+                
+                button.addEventListener('click', () => {
+                    fileInput.click();
+                });
+                
+                fileInput.addEventListener('change', handleFileSelection);
+                
+                // دعم السحب والإفلات
+                area.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    area.style.borderColor = 'var(--accent-color)';
+                    area.style.backgroundColor = 'rgba(255, 235, 59, 0.1)';
+                });
+                
+                area.addEventListener('dragleave', () => {
+                    area.style.borderColor = 'var(--secondary-color)';
+                    area.style.backgroundColor = '';
+                });
+                
+                area.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    area.style.borderColor = 'var(--secondary-color)';
+                    area.style.backgroundColor = '';
+                    
+                    if (e.dataTransfer.files.length > 0) {
+                        handleFiles(e.dataTransfer.files, area);
+                    }
+                });
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار إضافة الروابط
+            const addUrlButtons = document.querySelectorAll('.add-url-btn');
+            addUrlButtons.forEach(button => {
+                button.addEventListener('click', handleUrlAddition);
+            });
+            
+            // إغلاق المودال
+            document.getElementById('modalClose').addEventListener('click', () => {
+                document.getElementById('evidenceModal').style.display = 'none';
+            });
+        }
+
+        // معالجة اختيار الملفات
+        function handleFileSelection(e) {
+            const files = e.target.files;
+            const uploadArea = e.target.closest('.evidence-upload-area');
+            handleFiles(files, uploadArea);
+        }
+
+        // معالجة الملفات المرفوعة
+        function handleFiles(files, uploadArea) {
+            const sectionId = uploadArea.closest('.detail-slide').id;
+            const previewContainer = uploadArea.parentElement.querySelector('.evidence-preview');
+            
+            Array.from(files).forEach(file => {
+                if (validateFileType(file)) {
+                    addFileToPreview(file, previewContainer, sectionId);
+                } else {
+                    alert('نوع الملف غير مدعوم. الرجاء اختيار صورة، فيديو، PDF، أو ملف Word.');
+                }
+            });
+        }
+
+        // التحقق من نوع الملف
+        function validateFileType(file) {
+            const validTypes = [
+                'image/jpeg', 'image/jpg', 'image/png', 'image/gif',
+                'video/mp4', 'video/avi', 'video/mov',
+                'application/pdf',
+                'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            ];
+            
+            return validTypes.includes(file.type);
+        }
+
+        // إضافة ملف إلى معاينة الشواهد
+        function addFileToPreview(file, previewContainer, sectionId) {
+            const fileId = 'file_' + Date.now();
+            const previewItem = document.createElement('div');
+            previewItem.className = 'evidence-preview-item';
+            previewItem.dataset.fileId = fileId;
+            
+            let fileContent = '';
+            if (file.type.startsWith('image/')) {
+                fileContent = `<img src="${URL.createObjectURL(file)}" alt="${file.name}">`;
+            } else if (file.type.startsWith('video/')) {
+                fileContent = `<video controls><source src="${URL.createObjectURL(file)}" type="${file.type}"></video>`;
+            } else {
+                const iconClass = getFileIconClass(file.type);
+                fileContent = `<div class="file-icon"><i class="${iconClass}"></i></div>`;
+            }
+            
+            previewItem.innerHTML = `
+                ${fileContent}
+                <div class="file-name">${file.name}</div>
+                <button class="remove-btn"><i class="fas fa-times"></i></button>
+            `;
+            
+            previewContainer.appendChild(previewItem);
+            
+            // إضافة مستمع الحدث لحذف الملف
+            previewItem.querySelector('.remove-btn').addEventListener('click', () => {
+                previewItem.remove();
+            });
+            
+            // حفظ البيانات
+            if (!evidenceData[sectionId]) {
+                evidenceData[sectionId] = [];
+            }
+            
+            evidenceData[sectionId].push({
+                id: fileId,
+                name: file.name,
+                type: file.type,
+                file: file,
+                isUploaded: false
+            });
+            
+            saveEvidenceData();
+        }
+
+        // الحصول على أيقونة الملف حسب النوع
+        function getFileIconClass(fileType) {
+            if (fileType.startsWith('image/')) return 'fas fa-file-image';
+            if (fileType.startsWith('video/')) return 'fas fa-file-video';
+            if (fileType === 'application/pdf') return 'fas fa-file-pdf';
+            if (fileType.includes('word')) return 'fas fa-file-word';
+            return 'fas fa-file';
+        }
+
+        // معالجة إضافة روابط Google Drive
+        function handleUrlAddition(e) {
+            const button = e.target;
+            const urlInput = button.previousElementSibling;
+            const url = urlInput.value.trim();
+            
+            if (!url) {
+                alert('الرجاء إدخال رابط صالح');
+                return;
+            }
+            
+            if (!isValidGoogleDriveUrl(url)) {
+                alert('الرجاء إدخال رابط صالح من Google Drive');
+                return;
+            }
+            
+            const sectionId = button.closest('.detail-slide').id;
+            const evidenceList = document.getElementById(`evidenceList${getSectionNumber(sectionId)}`);
+            
+            // إضافة الرابط إلى قائمة الشواهد
+            const evidenceItem = document.createElement('a');
+            evidenceItem.href = url;
+            evidenceItem.className = 'evidence-item';
+            evidenceItem.target = '_blank';
+            
+            const fileName = extractFileNameFromUrl(url);
+            const fileType = getFileTypeFromUrl(url);
+            const iconClass = getFileIconClass(fileType);
+            
+            evidenceItem.innerHTML = `
+                <i class="${iconClass}"></i>
+                ${fileName}
+            `;
+            
+            evidenceList.appendChild(evidenceItem);
+            
+            // حفظ البيانات
+            if (!evidenceData[sectionId]) {
+                evidenceData[sectionId] = [];
+            }
+            
+            evidenceData[sectionId].push({
+                id: 'url_' + Date.now(),
+                name: fileName,
+                type: fileType,
+                url: url,
+                isUploaded: true
+            });
+            
+            saveEvidenceData();
+            
+            // مسح حقل الإدخال
+            urlInput.value = '';
+        }
+
+        // التحقق من صحة رابط Google Drive
+        function isValidGoogleDriveUrl(url) {
+            return url.includes('drive.google.com');
+        }
+
+        // استخراج اسم الملف من الرابط
+        function extractFileNameFromUrl(url) {
+            try {
+                const urlObj = new URL(url);
+                const pathSegments = urlObj.pathname.split('/');
+                const fileId = pathSegments[pathSegments.length - 1];
+                return `ملف من Google Drive (${fileId.substring(0, 8)}...)`;
+            } catch (e) {
+                return 'ملف من Google Drive';
+            }
+        }
+
+        // استخراج نوع الملف من الرابط
+        function getFileTypeFromUrl(url) {
+            if (url.includes('/file/d/')) {
+                // محاولة تحديد النوع من امتداد الملف في الرابط
+                if (url.match(/\.(jpg|jpeg|png|gif)/i)) return 'image/jpeg';
+                if (url.match(/\.(mp4|avi|mov)/i)) return 'video/mp4';
+                if (url.match(/\.pdf/i)) return 'application/pdf';
+                if (url.match(/\.(doc|docx)/i)) return 'application/msword';
+            }
+            return 'application/octet-stream'; // نوع افتراضي
+        }
+
+        // الحصول على رقم القسم
+        function getSectionNumber(sectionId) {
+            if (sectionId === 'vision-slide') return '';
+            if (sectionId === 'mission-slide') return '2';
+            if (sectionId === 'item1') return '3';
+            if (sectionId === 'item2') return '4';
+            return '';
+        }
+
+        // حفظ بيانات الشواهد في localStorage
+        function saveEvidenceData() {
+            localStorage.setItem('evidenceData', JSON.stringify(evidenceData));
+        }
+
+        // تحميل بيانات الشواهد من localStorage
+        function loadEvidenceData() {
+            const savedData = localStorage.getItem('evidenceData');
+            if (savedData) {
+                evidenceData = JSON.parse(savedData);
+                
+                // تحديث واجهة المستخدم بناءً على البيانات المحفوظة
+                for (const sectionId in evidenceData) {
+                    const evidenceList = document.getElementById(`evidenceList${getSectionNumber(sectionId)}`);
+                    if (evidenceList) {
+                        evidenceList.innerHTML = '';
+                        
+                        evidenceData[sectionId].forEach(item => {
+                            if (item.isUploaded) {
+                                const evidenceItem = document.createElement('a');
+                                evidenceItem.href = item.url;
+                                evidenceItem.className = 'evidence-item';
+                                evidenceItem.target = '_blank';
+                                
+                                const iconClass = getFileIconClass(item.type);
+                                
+                                evidenceItem.innerHTML = `
+                                    <i class="${iconClass}"></i>
+                                    ${item.name}
+                                `;
+                                
+                                evidenceList.appendChild(evidenceItem);
+                            }
+                        });
+                    }
+                }
+            }
+        }
+
+        // محاكاة رفع الملفات إلى Google Drive
+        function uploadToGoogleDrive(file, sectionId, fileId) {
+            // في التطبيق الحقيقي، هنا سيتم استدعاء Google Drive API
+            // هذه مجرد محاكاة للعملية
+            
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    // إنشاء رابط وهمي للملف
+                    const fakeDriveUrl = `https://drive.google.com/file/d/${fileId}/view`;
+                    
+                    // تحديث البيانات المحلية
+                    const fileIndex = evidenceData[sectionId].findIndex(item => item.id === fileId);
+                    if (fileIndex !== -1) {
+                        evidenceData[sectionId][fileIndex].url = fakeDriveUrl;
+                        evidenceData[sectionId][fileIndex].isUploaded = true;
+                    }
+                    
+                    saveEvidenceData();
+                    resolve(fakeDriveUrl);
+                }, 2000); // محاكاة وقت الرفع
+            });
+        }
+    </script>
+</body>
+</html>
